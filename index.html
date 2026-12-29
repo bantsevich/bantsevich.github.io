@@ -149,6 +149,11 @@
     background: var(--bg); font: 700 13px var(--mono);
   }
   .how[open] summary::after { content: "−"; }
+  /* Smooth open/close where ::details-content and interpolate-size exist; other browsers open instantly */
+  .how { interpolate-size: allow-keywords; }
+  .how::details-content { block-size: 0; overflow-y: clip; transition: block-size .3s ease, content-visibility .3s allow-discrete; }
+  .how[open]::details-content { block-size: auto; }
+  @media (prefers-reduced-motion: reduce) { .how::details-content { transition: none; } }
   .how ul { margin: 14px 0 0; padding-left: 18px; }
   .how li { margin: 6px 0; }
   .how li::marker { color: var(--select); }
